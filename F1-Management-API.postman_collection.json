@@ -1,0 +1,145 @@
+{
+  "info": {
+    "name": "F1 Management API",
+    "description": "Complete REST API for F1 Team Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Drivers",
+      "item": [
+        {
+          "name": "Get All Drivers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/drivers"
+          }
+        },
+        {
+          "name": "Get Driver By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/drivers/1"
+          }
+        },
+        {
+          "name": "Create Driver",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Max\",\n  \"lastName\": \"Verstappen\",\n  \"nationality\": \"Dutch\",\n  \"age\": 27,\n  \"driverNumber\": 1,\n  \"team\": \"Red Bull Racing\",\n  \"worldChampionships\": 3,\n  \"raceWins\": 54,\n  \"podiums\": 98\n}"
+            },
+            "url": "{{baseUrl}}/api/drivers"
+          }
+        },
+        {
+          "name": "Update Driver",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Max\",\n  \"lastName\": \"Verstappen\",\n  \"nationality\": \"Dutch\",\n  \"age\": 27,\n  \"driverNumber\": 1,\n  \"team\": \"Red Bull Racing\",\n  \"worldChampionships\": 4,\n  \"raceWins\": 60,\n  \"podiums\": 105\n}"
+            },
+            "url": "{{baseUrl}}/api/drivers/1"
+          }
+        },
+        {
+          "name": "Delete Driver",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/drivers/1"
+          }
+        },
+        {
+          "name": "Get Drivers By Team",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/drivers/team/Red Bull Racing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Engineers",
+      "item": [
+        {
+          "name": "Get All Engineers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/engineers"
+          }
+        },
+        {
+          "name": "Create Engineer",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Adrian\",\n  \"lastName\": \"Newey\",\n  \"nationality\": \"British\",\n  \"age\": 65,\n  \"specialization\": \"Aerodynamics\",\n  \"team\": \"Red Bull Racing\",\n  \"yearsExperience\": 40\n}"
+            },
+            "url": "{{baseUrl}}/api/engineers"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Teams",
+      "item": [
+        {
+          "name": "Get All Teams",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/teams"
+          }
+        },
+        {
+          "name": "Create Team",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Red Bull Racing\",\n  \"base\": \"Milton Keynes, UK\",\n  \"teamChief\": \"Christian Horner\",\n  \"technicalChief\": \"Pierre Waché\",\n  \"chassis\": \"RB20\",\n  \"powerUnit\": \"Honda RBPT\",\n  \"constructorChampionships\": 6,\n  \"raceWins\": 120,\n  \"polePositions\": 95\n}"
+            },
+            "url": "{{baseUrl}}/api/teams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Races",
+      "item": [
+        {
+          "name": "Get All Races",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/races"
+          }
+        },
+        {
+          "name": "Create Race",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Monaco Grand Prix\",\n  \"circuit\": \"Circuit de Monaco\",\n  \"country\": \"Monaco\",\n  \"date\": \"2024-05-26\",\n  \"laps\": 78,\n  \"circuitLength\": 3.337,\n  \"winner\": \"Max Verstappen\",\n  \"fastestLap\": \"Charles Leclerc\",\n  \"notes\": \"Historic street circuit with 19 corners\"\n}"
+            },
+            "url": "{{baseUrl}}/api/races"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
